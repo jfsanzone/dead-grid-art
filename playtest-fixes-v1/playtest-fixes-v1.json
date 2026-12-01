@@ -1,0 +1,3201 @@
+{
+ "version": "playtest-fixes-v1",
+ "status": "preview only - not published",
+ "scale": "World sprites are @2x (2 px per world px) with 1x copies; HUD/UI art is screen space at @1x/@2x/@3x (1x = CSS px). Anchors are px from the cell top-left, offsets are px from the anchor, y down.",
+ "zombies": {
+  "scaleVsAnimV1": 1.25,
+  "heightVsHeroAvg": {
+   "drifter": 0.9,
+   "howler": 0.94,
+   "bulwark": 0.96,
+   "sprinter": 0.76,
+   "note": "heroes average 157 px (@2x) above the foot point; sprinter is a crouched runner (0.76 crouched, about 0.9 if it stood up)"
+  },
+  "relight": "mids lifted (gamma 0.84, +28% lift), outlines and near-blacks untouched; cool rim light (206,228,236) 2-5 px inside the upper-right silhouette edge; not cyan",
+  "sameAsAnimV1": "8 rows (down, up, left, right, downleft, downright, upleft, upright) x 8 frames, pivot = foot point bottom-centre, mirrored rows, fps, hitFrames, shadows pivot (cx,40), draw order unchanged",
+  "hitboxNote": "scale collision/selection radius and HP-bar offset by 1.25 (HP bar y = -(pivotY - 6) @2x)",
+  "sheets": {
+   "drifter-walk": {
+    "file": "zombies/drifter-walk@2x.png",
+    "file1x": "zombies/1x/drifter-walk.png",
+    "cell": [
+     112,
+     180
+    ],
+    "cell1x": [
+     56,
+     90
+    ],
+    "pivot": [
+     56,
+     166
+    ],
+    "pivot1x": [
+     28.0,
+     83.0
+    ],
+    "frames": 8,
+    "rows": [
+     "down",
+     "up",
+     "left",
+     "right",
+     "downleft",
+     "downright",
+     "upleft",
+     "upright"
+    ],
+    "layout": "row = direction (rows order), column = frame",
+    "mirroredRows": {
+     "right": "left",
+     "downright": "downleft",
+     "upright": "upleft"
+    },
+    "loop": true,
+    "shadow": {
+     "file": "zombies/shadows/drifter-walk-shadow@2x.png",
+     "file1x": "zombies/shadows/1x/drifter-walk-shadow.png",
+     "cell": [
+      180,
+      80
+     ],
+     "cell1x": [
+      90,
+      40
+     ],
+     "pivot": [
+      56,
+      40
+     ],
+     "pivot1x": [
+      28.0,
+      20.0
+     ],
+     "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+    },
+    "fps": 7.99,
+    "worldPxPerCycle": 22.4,
+    "moveSpeedWorldPxPerS": 22.38,
+    "fpsForSpeed": "fps = speed_world_px_per_s * 8 / 22.4",
+    "speedNote": "gameplay speed unchanged; stride is 1.25x longer so the walk cycle plays slower (no foot sliding)",
+    "replaces": "anim-v1/drifter-walk@2x.png",
+    "before": {
+     "cell": [
+      88,
+      144
+     ],
+     "pivot": [
+      44,
+      133
+     ]
+    }
+   },
+   "drifter-attack": {
+    "file": "zombies/drifter-attack@2x.png",
+    "file1x": "zombies/1x/drifter-attack.png",
+    "cell": [
+     192,
+     188
+    ],
+    "cell1x": [
+     96,
+     94
+    ],
+    "pivot": [
+     96,
+     180
+    ],
+    "pivot1x": [
+     48.0,
+     90.0
+    ],
+    "frames": 8,
+    "rows": [
+     "down",
+     "up",
+     "left",
+     "right",
+     "downleft",
+     "downright",
+     "upleft",
+     "upright"
+    ],
+    "layout": "row = direction (rows order), column = frame",
+    "mirroredRows": {
+     "right": "left",
+     "downright": "downleft",
+     "upright": "upleft"
+    },
+    "loop": true,
+    "shadow": {
+     "file": "zombies/shadows/drifter-attack-shadow@2x.png",
+     "file1x": "zombies/shadows/1x/drifter-attack-shadow.png",
+     "cell": [
+      262,
+      80
+     ],
+     "cell1x": [
+      131,
+      40
+     ],
+     "pivot": [
+      96,
+      40
+     ],
+     "pivot1x": [
+      48.0,
+      20.0
+     ],
+     "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+    },
+    "fps": 10,
+    "hitFrames": [
+     2,
+     6
+    ],
+    "hitNote": "two claw swipes per loop (left arm then right arm); fire barricade damage + fx-barricade-hit when the frame index becomes a hit frame",
+    "reachWorldPx": {
+     "down": 0.0,
+     "up": 79.7,
+     "left": 44.9,
+     "right": 44.9,
+     "downleft": 7.1,
+     "downright": 7.1,
+     "upleft": 68.3,
+     "upright": 68.3
+    },
+    "standoffWorldPx": {
+     "left": 74.9,
+     "right": 74.9
+    },
+    "standoffNote": "distance foot point -> barricade pivot on the facing axis. Side rows: reachWorldPx + barricade half-footprint - 8 overlap (value given for l1, half-footprint 38). Vertical/diagonal rows: claw is in front of the body, use the same 2D gap as side rows minus 30% for up/down, or just stop the zombie when its foot point is 34-40 world px from the barricade pivot. (v1 fixes: reach and standoff re-measured at 1.25x; vertical/diagonal stop distance 42-50 world px.)",
+    "replaces": "anim-v1/drifter-attack@2x.png",
+    "before": {
+     "cell": [
+      152,
+      148
+     ],
+     "pivot": [
+      76,
+      144
+     ]
+    }
+   },
+   "sprinter-walk": {
+    "file": "zombies/sprinter-walk@2x.png",
+    "file1x": "zombies/1x/sprinter-walk.png",
+    "cell": [
+     128,
+     160
+    ],
+    "cell1x": [
+     64,
+     80
+    ],
+    "pivot": [
+     64,
+     142
+    ],
+    "pivot1x": [
+     32.0,
+     71.0
+    ],
+    "frames": 8,
+    "rows": [
+     "down",
+     "up",
+     "left",
+     "right",
+     "downleft",
+     "downright",
+     "upleft",
+     "upright"
+    ],
+    "layout": "row = direction (rows order), column = frame",
+    "mirroredRows": {
+     "right": "left",
+     "downright": "downleft",
+     "upright": "upleft"
+    },
+    "loop": true,
+    "shadow": {
+     "file": "zombies/shadows/sprinter-walk-shadow@2x.png",
+     "file1x": "zombies/shadows/1x/sprinter-walk-shadow.png",
+     "cell": [
+      190,
+      76
+     ],
+     "cell1x": [
+      95,
+      38
+     ],
+     "pivot": [
+      64,
+      40
+     ],
+     "pivot1x": [
+      32.0,
+      20.0
+     ],
+     "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+    },
+    "fps": 11.21,
+    "worldPxPerCycle": 45.5,
+    "moveSpeedWorldPxPerS": 63.77,
+    "fpsForSpeed": "fps = speed_world_px_per_s * 8 / 45.5",
+    "speedNote": "gameplay speed unchanged; stride is 1.25x longer so the walk cycle plays slower (no foot sliding)",
+    "replaces": "anim-v1/sprinter-walk@2x.png",
+    "before": {
+     "cell": [
+      96,
+      128
+     ],
+     "pivot": [
+      48,
+      114
+     ]
+    }
+   },
+   "sprinter-attack": {
+    "file": "zombies/sprinter-attack@2x.png",
+    "file1x": "zombies/1x/sprinter-attack.png",
+    "cell": [
+     192,
+     192
+    ],
+    "cell1x": [
+     96,
+     96
+    ],
+    "pivot": [
+     96,
+     185
+    ],
+    "pivot1x": [
+     48.0,
+     92.5
+    ],
+    "frames": 8,
+    "rows": [
+     "down",
+     "up",
+     "left",
+     "right",
+     "downleft",
+     "downright",
+     "upleft",
+     "upright"
+    ],
+    "layout": "row = direction (rows order), column = frame",
+    "mirroredRows": {
+     "right": "left",
+     "downright": "downleft",
+     "upright": "upleft"
+    },
+    "loop": true,
+    "shadow": {
+     "file": "zombies/shadows/sprinter-attack-shadow@2x.png",
+     "file1x": "zombies/shadows/1x/sprinter-attack-shadow.png",
+     "cell": [
+      264,
+      80
+     ],
+     "cell1x": [
+      132,
+      40
+     ],
+     "pivot": [
+      96,
+      40
+     ],
+     "pivot1x": [
+      48.0,
+      20.0
+     ],
+     "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+    },
+    "fps": 10,
+    "hitFrames": [
+     2,
+     6
+    ],
+    "hitNote": "two claw swipes per loop (left arm then right arm); fire barricade damage + fx-barricade-hit when the frame index becomes a hit frame",
+    "reachWorldPx": {
+     "down": 0.0,
+     "up": 80.9,
+     "left": 44.1,
+     "right": 44.1,
+     "downleft": 8.7,
+     "downright": 8.7,
+     "upleft": 78.9,
+     "upright": 78.9
+    },
+    "standoffWorldPx": {
+     "left": 74.1,
+     "right": 74.1
+    },
+    "standoffNote": "distance foot point -> barricade pivot on the facing axis. Side rows: reachWorldPx + barricade half-footprint - 8 overlap (value given for l1, half-footprint 38). Vertical/diagonal rows: claw is in front of the body, use the same 2D gap as side rows minus 30% for up/down, or just stop the zombie when its foot point is 34-40 world px from the barricade pivot. (v1 fixes: reach and standoff re-measured at 1.25x; vertical/diagonal stop distance 42-50 world px.)",
+    "replaces": "anim-v1/sprinter-attack@2x.png",
+    "before": {
+     "cell": [
+      152,
+      152
+     ],
+     "pivot": [
+      76,
+      148
+     ]
+    }
+   },
+   "howler-walk": {
+    "file": "zombies/howler-walk@2x.png",
+    "file1x": "zombies/1x/howler-walk.png",
+    "cell": [
+     112,
+     188
+    ],
+    "cell1x": [
+     56,
+     94
+    ],
+    "pivot": [
+     56,
+     174
+    ],
+    "pivot1x": [
+     28.0,
+     87.0
+    ],
+    "frames": 8,
+    "rows": [
+     "down",
+     "up",
+     "left",
+     "right",
+     "downleft",
+     "downright",
+     "upleft",
+     "upright"
+    ],
+    "layout": "row = direction (rows order), column = frame",
+    "mirroredRows": {
+     "right": "left",
+     "downright": "downleft",
+     "upright": "upleft"
+    },
+    "loop": true,
+    "shadow": {
+     "file": "zombies/shadows/howler-walk-shadow@2x.png",
+     "file1x": "zombies/shadows/1x/howler-walk-shadow.png",
+     "cell": [
+      182,
+      80
+     ],
+     "cell1x": [
+      91,
+      40
+     ],
+     "pivot": [
+      56,
+      40
+     ],
+     "pivot1x": [
+      28.0,
+      20.0
+     ],
+     "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+    },
+    "fps": 8.0,
+    "worldPxPerCycle": 21.5,
+    "moveSpeedWorldPxPerS": 21.5,
+    "fpsForSpeed": "fps = speed_world_px_per_s * 8 / 21.5",
+    "speedNote": "gameplay speed unchanged; stride is 1.25x longer so the walk cycle plays slower (no foot sliding)",
+    "replaces": "anim-v1/howler-walk@2x.png",
+    "before": {
+     "cell": [
+      88,
+      148
+     ],
+     "pivot": [
+      44,
+      139
+     ]
+    }
+   },
+   "howler-attack": {
+    "file": "zombies/howler-attack@2x.png",
+    "file1x": "zombies/1x/howler-attack.png",
+    "cell": [
+     184,
+     192
+    ],
+    "cell1x": [
+     92,
+     96
+    ],
+    "pivot": [
+     92,
+     185
+    ],
+    "pivot1x": [
+     46.0,
+     92.5
+    ],
+    "frames": 8,
+    "rows": [
+     "down",
+     "up",
+     "left",
+     "right",
+     "downleft",
+     "downright",
+     "upleft",
+     "upright"
+    ],
+    "layout": "row = direction (rows order), column = frame",
+    "mirroredRows": {
+     "right": "left",
+     "downright": "downleft",
+     "upright": "upleft"
+    },
+    "loop": true,
+    "shadow": {
+     "file": "zombies/shadows/howler-attack-shadow@2x.png",
+     "file1x": "zombies/shadows/1x/howler-attack-shadow.png",
+     "cell": [
+      256,
+      80
+     ],
+     "cell1x": [
+      128,
+      40
+     ],
+     "pivot": [
+      92,
+      40
+     ],
+     "pivot1x": [
+      46.0,
+      20.0
+     ],
+     "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+    },
+    "fps": 10,
+    "hitFrames": [
+     2,
+     6
+    ],
+    "hitNote": "two claw swipes per loop (left arm then right arm); fire barricade damage + fx-barricade-hit when the frame index becomes a hit frame",
+    "reachWorldPx": {
+     "down": 0.0,
+     "up": 81.5,
+     "left": 42.0,
+     "right": 42.0,
+     "downleft": 8.6,
+     "downright": 8.6,
+     "upleft": 67.0,
+     "upright": 67.0
+    },
+    "standoffWorldPx": {
+     "left": 72.0,
+     "right": 72.0
+    },
+    "standoffNote": "distance foot point -> barricade pivot on the facing axis. Side rows: reachWorldPx + barricade half-footprint - 8 overlap (value given for l1, half-footprint 38). Vertical/diagonal rows: claw is in front of the body, use the same 2D gap as side rows minus 30% for up/down, or just stop the zombie when its foot point is 34-40 world px from the barricade pivot. (v1 fixes: reach and standoff re-measured at 1.25x; vertical/diagonal stop distance 42-50 world px.)",
+    "replaces": "anim-v1/howler-attack@2x.png",
+    "before": {
+     "cell": [
+      144,
+      152
+     ],
+     "pivot": [
+      72,
+      148
+     ]
+    }
+   },
+   "bulwark-walk": {
+    "file": "zombies/bulwark-walk@2x.png",
+    "file1x": "zombies/1x/bulwark-walk.png",
+    "cell": [
+     184,
+     192
+    ],
+    "cell1x": [
+     92,
+     96
+    ],
+    "pivot": [
+     92,
+     179
+    ],
+    "pivot1x": [
+     46.0,
+     89.5
+    ],
+    "frames": 8,
+    "rows": [
+     "down",
+     "up",
+     "left",
+     "right",
+     "downleft",
+     "downright",
+     "upleft",
+     "upright"
+    ],
+    "layout": "row = direction (rows order), column = frame",
+    "mirroredRows": {
+     "right": "left",
+     "downright": "downleft",
+     "upright": "upleft"
+    },
+    "loop": true,
+    "shadow": {
+     "file": "zombies/shadows/bulwark-walk-shadow@2x.png",
+     "file1x": "zombies/shadows/1x/bulwark-walk-shadow.png",
+     "cell": [
+      256,
+      80
+     ],
+     "cell1x": [
+      128,
+      40
+     ],
+     "pivot": [
+      92,
+      40
+     ],
+     "pivot1x": [
+      46.0,
+      20.0
+     ],
+     "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+    },
+    "fps": 7.21,
+    "worldPxPerCycle": 26.6,
+    "moveSpeedWorldPxPerS": 23.96,
+    "fpsForSpeed": "fps = speed_world_px_per_s * 8 / 26.6",
+    "speedNote": "gameplay speed unchanged; stride is 1.25x longer so the walk cycle plays slower (no foot sliding)",
+    "replaces": "anim-v1/bulwark-walk@2x.png",
+    "before": {
+     "cell": [
+      144,
+      152
+     ],
+     "pivot": [
+      72,
+      143
+     ]
+    }
+   },
+   "bulwark-attack": {
+    "file": "zombies/bulwark-attack@2x.png",
+    "file1x": "zombies/1x/bulwark-attack.png",
+    "cell": [
+     264,
+     228
+    ],
+    "cell1x": [
+     132,
+     114
+    ],
+    "pivot": [
+     132,
+     220
+    ],
+    "pivot1x": [
+     66.0,
+     110.0
+    ],
+    "frames": 8,
+    "rows": [
+     "down",
+     "up",
+     "left",
+     "right",
+     "downleft",
+     "downright",
+     "upleft",
+     "upright"
+    ],
+    "layout": "row = direction (rows order), column = frame",
+    "mirroredRows": {
+     "right": "left",
+     "downright": "downleft",
+     "upright": "upleft"
+    },
+    "loop": true,
+    "shadow": {
+     "file": "zombies/shadows/bulwark-attack-shadow@2x.png",
+     "file1x": "zombies/shadows/1x/bulwark-attack-shadow.png",
+     "cell": [
+      346,
+      86
+     ],
+     "cell1x": [
+      173,
+      43
+     ],
+     "pivot": [
+      132,
+      40
+     ],
+     "pivot1x": [
+      66.0,
+      20.0
+     ],
+     "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+    },
+    "fps": 10,
+    "hitFrames": [
+     2,
+     6
+    ],
+    "hitNote": "two claw swipes per loop (left arm then right arm); fire barricade damage + fx-barricade-hit when the frame index becomes a hit frame",
+    "reachWorldPx": {
+     "down": 0.0,
+     "up": 91.7,
+     "left": 50.6,
+     "right": 50.6,
+     "downleft": 11.5,
+     "downright": 11.5,
+     "upleft": 76.1,
+     "upright": 76.1
+    },
+    "standoffWorldPx": {
+     "left": 80.6,
+     "right": 80.6
+    },
+    "standoffNote": "distance foot point -> barricade pivot on the facing axis. Side rows: reachWorldPx + barricade half-footprint - 8 overlap (value given for l1, half-footprint 38). Vertical/diagonal rows: claw is in front of the body, use the same 2D gap as side rows minus 30% for up/down, or just stop the zombie when its foot point is 34-40 world px from the barricade pivot. (v1 fixes: reach and standoff re-measured at 1.25x; vertical/diagonal stop distance 42-50 world px.)",
+    "replaces": "anim-v1/bulwark-attack@2x.png",
+    "before": {
+     "cell": [
+      208,
+      180
+     ],
+     "pivot": [
+      104,
+      176
+     ]
+    }
+   }
+  }
+ },
+ "droneStrike": {
+  "version": "drone-strike-1p4 (playtest-fixes-v1)",
+  "scale": "Sheets are @2x. 1x/ holds the same files at world px. Coordinates are px from the cell top-left (anchors) or from the anchor (offsets), screen y down.",
+  "camera": "Same 3/4 map camera as towers-aim-v1 (35 deg elevation; ground circles squash to about 0.58 vertically). The drone was rendered in 3D at that camera, so every heading is a true view, not a rotated copy.",
+  "headings": {
+   "count": 16,
+   "stepDeg": 22.5,
+   "order": "index 0 = N (screen up), then clockwise: 1 = NNE, 4 = E (screen right), 8 = S (toward camera), 12 = W",
+   "pick": "i = round(atan2(dx, -dy) / 22.5deg) mod 16, where (dx, dy) is the drone's screen velocity (y down). Same rule as the towers, at 16 steps.",
+   "pickJs": "const i = ((Math.round(Math.atan2(dx, -dy) * 180 / Math.PI / 22.5) % 16) + 16) % 16;",
+   "bankNote": "Each heading has a baked forward tilt (nose down 9 deg). There is no baked bank: for turns, rotate the drone sprite about its anchor by up to +/-6 deg, leaning into the turn (the preview uses bank = clamp(-yawRateDegPerSec * 0.06, -6, 6), eased). Do not rotate the shadow."
+  },
+  "sprites": {
+   "drone": {
+    "file": "drone-strike-1p4/drone-16dir@2x.png",
+    "file1x": "drone-strike-1p4/1x/drone-16dir.png",
+    "layout": "rows = 16 headings (row i = heading i), columns = 3 rotor-blur frames",
+    "rows": 16,
+    "framesPerRow": 3,
+    "fps": 24,
+    "loop": true,
+    "cell2x": [
+     188,
+     128
+    ],
+    "anchor2x": [
+     94,
+     77
+    ],
+    "cell1x": [
+     94,
+     64
+    ],
+    "anchor1x": [
+     47.0,
+     38.5
+    ],
+    "frameRect2x": "x = frame * 188, y = heading * 128, w = 188, h = 128",
+    "anchorMeaning": "centre of the drone body. Draw it at (x, groundY - altitude). The anchor is the same point in every heading, so turning never makes it jump.",
+    "dropOffset2x": {
+     "0": [
+      0.0,
+      1.0
+     ],
+     "1": [
+      4.2,
+      1.3
+     ],
+     "2": [
+      9.0,
+      2.4
+     ],
+     "3": [
+      14.6,
+      5.3
+     ],
+     "4": [
+      18.1,
+      11.4
+     ],
+     "5": [
+      14.6,
+      17.5
+     ],
+     "6": [
+      9.0,
+      20.4
+     ],
+     "7": [
+      4.2,
+      21.5
+     ],
+     "8": [
+      0.0,
+      21.8
+     ],
+     "9": [
+      -4.2,
+      21.5
+     ],
+     "10": [
+      -9.0,
+      20.4
+     ],
+     "11": [
+      -14.6,
+      17.5
+     ],
+     "12": [
+      -18.1,
+      11.4
+     ],
+     "13": [
+      -14.6,
+      5.3
+     ],
+     "14": [
+      -9.0,
+      2.4
+     ],
+     "15": [
+      -4.2,
+      1.3
+     ]
+    },
+    "dropOffset1x": {
+     "0": [
+      0.0,
+      0.5
+     ],
+     "1": [
+      2.1,
+      0.65
+     ],
+     "2": [
+      4.5,
+      1.2
+     ],
+     "3": [
+      7.3,
+      2.65
+     ],
+     "4": [
+      9.05,
+      5.7
+     ],
+     "5": [
+      7.3,
+      8.75
+     ],
+     "6": [
+      4.5,
+      10.2
+     ],
+     "7": [
+      2.1,
+      10.75
+     ],
+     "8": [
+      0.0,
+      10.9
+     ],
+     "9": [
+      -2.1,
+      10.75
+     ],
+     "10": [
+      -4.5,
+      10.2
+     ],
+     "11": [
+      -7.3,
+      8.75
+     ],
+     "12": [
+      -9.05,
+      5.7
+     ],
+     "13": [
+      -7.3,
+      2.65
+     ],
+     "14": [
+      -4.5,
+      1.2
+     ],
+     "15": [
+      -2.1,
+      0.65
+     ]
+    },
+    "dropOffsetMeaning": "bomb release point (belly, under the camera pod) from the drone anchor, per heading. Spawn the bomb here.",
+    "dropGround2x": {
+     "0": [
+      0.0,
+      -10.4
+     ],
+     "1": [
+      4.2,
+      -10.1
+     ],
+     "2": [
+      9.0,
+      -9.0
+     ],
+     "3": [
+      14.6,
+      -6.1
+     ],
+     "4": [
+      18.1,
+      -0.0
+     ],
+     "5": [
+      14.6,
+      6.1
+     ],
+     "6": [
+      9.0,
+      9.0
+     ],
+     "7": [
+      4.2,
+      10.1
+     ],
+     "8": [
+      0.0,
+      10.4
+     ],
+     "9": [
+      -4.2,
+      10.1
+     ],
+     "10": [
+      -9.0,
+      9.0
+     ],
+     "11": [
+      -14.6,
+      6.1
+     ],
+     "12": [
+      -18.1,
+      0.0
+     ],
+     "13": [
+      -14.6,
+      -6.1
+     ],
+     "14": [
+      -9.0,
+      -9.0
+     ],
+     "15": [
+      -4.2,
+      -10.1
+     ]
+    },
+    "dropGround1x": {
+     "0": [
+      0.0,
+      -5.2
+     ],
+     "1": [
+      2.1,
+      -5.05
+     ],
+     "2": [
+      4.5,
+      -4.5
+     ],
+     "3": [
+      7.3,
+      -3.05
+     ],
+     "4": [
+      9.05,
+      -0.0
+     ],
+     "5": [
+      7.3,
+      3.05
+     ],
+     "6": [
+      4.5,
+      4.5
+     ],
+     "7": [
+      2.1,
+      5.05
+     ],
+     "8": [
+      0.0,
+      5.2
+     ],
+     "9": [
+      -2.1,
+      5.05
+     ],
+     "10": [
+      -4.5,
+      4.5
+     ],
+     "11": [
+      -7.3,
+      3.05
+     ],
+     "12": [
+      -9.05,
+      0.0
+     ],
+     "13": [
+      -7.3,
+      -3.05
+     ],
+     "14": [
+      -4.5,
+      -4.5
+     ],
+     "15": [
+      -2.1,
+      -5.05
+     ]
+    },
+    "dropGroundMeaning": "where a bomb released from that heading lands, from the drone's ground point (x, groundY). Same x as dropOffset; the bomb falls straight down on screen.",
+    "suggestedAltitudeWorld": 78,
+    "altitudeNote": "v2 used 70; 78 keeps the bigger drone clear of tower heads. Keep 70 if you prefer - offsets above do not depend on altitude."
+   },
+   "droneShadow": {
+    "file": "drone-strike-1p4/drone-shadow-16dir@2x.png",
+    "file1x": "drone-strike-1p4/1x/drone-shadow-16dir.png",
+    "frames": 16,
+    "layout": "one frame per heading, left to right, same index as the drone rows",
+    "cell2x": [
+     188,
+     124
+    ],
+    "anchor2x": [
+     94,
+     62
+    ],
+    "cell1x": [
+     94,
+     62
+    ],
+    "anchor1x": [
+     47.0,
+     31.0
+    ],
+    "anchorMeaning": "ground point straight under the drone anchor: (x, groundY). Ground layer. Use the same heading index as the drone. Alpha is already about 40 percent at the centre; scale it if you want a lighter or darker shadow.",
+    "fallback": "one round shadow: frame 0 or an 84 x 34 (@2x) soft ellipse"
+   },
+   "bomb": {
+    "file": "drone-strike-1p4/bomb-fall@2x.png",
+    "file1x": "drone-strike-1p4/1x/bomb-fall.png",
+    "frames": 2,
+    "fps": 8,
+    "loop": true,
+    "cell2x": [
+     80,
+     112
+    ],
+    "anchor2x": [
+     40,
+     59
+    ],
+    "cell1x": [
+     40,
+     56
+    ],
+    "anchor1x": [
+     20.0,
+     29.5
+    ],
+    "anchorMeaning": "centre of the bomb. Spawn with anchor = drone anchor + dropOffset + spawnOffset (the bomb top then sits on the release point).",
+    "spawnOffset2x": [
+     0,
+     34
+    ],
+    "spawnOffset1x": [
+     0,
+     17.0
+    ],
+    "noseOffset2x": [
+     0,
+     25
+    ],
+    "noseOffset1x": [
+     0,
+     12.5
+    ],
+    "note": "Frame 1 has the cyan arming band lit, and the two frames rock +/-7 deg. The bomb is the same for every heading (it falls nose down). Explode when the nose (anchor + noseOffset) reaches the landing groundY."
+   },
+   "bombShadow": {
+    "file": "drone-strike-1p4/bomb-shadow@2x.png",
+    "file1x": "drone-strike-1p4/1x/bomb-shadow.png",
+    "frames": 1,
+    "cell2x": [
+     50,
+     26
+    ],
+    "anchor2x": [
+     25,
+     13
+    ],
+    "cell1x": [
+     25,
+     13
+    ],
+    "anchor1x": [
+     12.5,
+     6.5
+    ],
+    "optional": true,
+    "note": "At the landing point on the ground layer, scale from 0.4 to 1.0 and alpha from 0.45 to 1.0 over the fall."
+   },
+   "explosion": {
+    "file": "../drone-strike-v2/explosion@2x.png",
+    "file1x": "../drone-strike-v2/1x/explosion.png",
+    "frames": 8,
+    "fps": 16,
+    "loop": false,
+    "cell2x": [
+     528,
+     488
+    ],
+    "anchor2x": [
+     264,
+     326
+    ],
+    "cell1x": [
+     264,
+     244
+    ],
+    "anchor1x": [
+     132.0,
+     163.0
+    ],
+    "anchorMeaning": "ground point of impact",
+    "radius2x": 184,
+    "radius1x": 92,
+    "radiusWorldPx": 92,
+    "radiusTiles": 2,
+    "tileWorldPx": 46,
+    "groundSquash": 0.58,
+    "impactFrame": 1,
+    "shakeFrames": [
+     1,
+     2
+    ],
+    "note": "Frames: 0 flash, 1 fireball (apply damage or slow here; shake the camera), 2 fireball breaking into smoke with the dust ring starting, 3-4 dust ring reaches the full radius, 5-7 smoke column rises and fades, ring thins out. No gore. The cell is wider than v1 (528 x 488 vs 432 x 432) and the anchor moved to match; the radius is the same. To match another radius, scale by radiusWorld / 92 about the anchor.",
+    "reusedFromV2": true
+   },
+   "scorch": {
+    "file": "../drone-strike-v2/scorch@2x.png",
+    "file1x": "../drone-strike-v2/1x/scorch.png",
+    "frames": 2,
+    "loop": false,
+    "cell2x": [
+     294,
+     186
+    ],
+    "anchor2x": [
+     147,
+     93
+    ],
+    "cell1x": [
+     147,
+     93
+    ],
+    "anchor1x": [
+     73.5,
+     46.5
+    ],
+    "note": "Ground decal centred on the impact. Frame 0 has glowing embers (show it for about 1 s), frame 1 is plain. Fade with alpha (see the README timeline). Same cell and anchor as v1.",
+    "reusedFromV2": true
+   }
+  },
+  "timeline": {
+   "droneSpeedWorldPerSec": 250,
+   "altitudeWorld": 70,
+   "fallSeconds": 0.45,
+   "fallEase": "y = y0 + (y1 - y0) * t^2",
+   "events": [
+    [
+     "t=-1.9 s",
+     "drone enters on its path; pick the heading from velocity every frame"
+    ],
+    [
+     "t=0",
+     "the landing point (drone ground point + dropGround[heading]) is over the target: spawn the bomb at the drop point; the drone keeps flying and turning"
+    ],
+    [
+     "t=0.45",
+     "bomb nose reaches the ground: explosion frame 0, scorch (embers) on frame 1"
+    ],
+    [
+     "t=0.51",
+     "explosion frame 1: apply the Drone Strike effect, shake the camera for about 0.15 s"
+    ],
+    [
+     "t=0.95",
+     "explosion ends"
+    ],
+    [
+     "t=1.5",
+     "scorch switches to the plain frame"
+    ],
+    [
+     "zone end - 1.0 s",
+     "scorch fades to 0 over 1 s"
+    ]
+   ]
+  },
+  "drawLayers": [
+   "ground: scorch, droneShadow, bombShadow",
+   "units (y-sorted)",
+   "above units: bomb",
+   "fx: explosion",
+   "above fx: drone"
+  ],
+  "scaleVsV2": 1.4,
+  "changesFromV2": [
+   "drone, droneShadow, bomb, bombShadow re-rendered in 3D at 1.4x (same model, camera, 16 headings x 3 rotor frames)",
+   "new cells/anchors/drop offsets above",
+   "explosion + scorch unchanged (radius-driven), referenced from drone-strike-v2"
+  ]
+ },
+ "sentryHeads": {
+  "replaces": "towers-aim-v1 sentry l1-l3 head sheets (bases unchanged, keep towers-aim-v1 bases)",
+  "directions": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ],
+  "levels": {
+   "l1": {
+    "head": {
+     "sheet": "sentry-heads/sentry-l1-head@2x.png",
+     "sheet1x": "sentry-heads/1x/sentry-l1-head.png",
+     "frames": 8,
+     "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "cell2x": [
+      192,
+      208
+     ],
+     "anchor2x": [
+      96,
+      202
+     ],
+     "cell1x": [
+      96,
+      104
+     ],
+     "anchor1x": [
+      48.0,
+      101.0
+     ],
+     "pivot2x": [
+      95.0,
+      130.9
+     ],
+     "pivot1x": [
+      47.5,
+      65.4
+     ],
+     "files": {
+      "N": "sentry-heads/heads/sentry-l1-head-N@2x.png",
+      "NE": "sentry-heads/heads/sentry-l1-head-NE@2x.png",
+      "E": "sentry-heads/heads/sentry-l1-head-E@2x.png",
+      "SE": "sentry-heads/heads/sentry-l1-head-SE@2x.png",
+      "S": "sentry-heads/heads/sentry-l1-head-S@2x.png",
+      "SW": "sentry-heads/heads/sentry-l1-head-SW@2x.png",
+      "W": "sentry-heads/heads/sentry-l1-head-W@2x.png",
+      "NW": "sentry-heads/heads/sentry-l1-head-NW@2x.png"
+     },
+     "files1x": {
+      "N": "sentry-heads/heads/1x/sentry-l1-head-N.png",
+      "NE": "sentry-heads/heads/1x/sentry-l1-head-NE.png",
+      "E": "sentry-heads/heads/1x/sentry-l1-head-E.png",
+      "SE": "sentry-heads/heads/1x/sentry-l1-head-SE.png",
+      "S": "sentry-heads/heads/1x/sentry-l1-head-S.png",
+      "SW": "sentry-heads/heads/1x/sentry-l1-head-SW.png",
+      "W": "sentry-heads/heads/1x/sentry-l1-head-W.png",
+      "NW": "sentry-heads/heads/1x/sentry-l1-head-NW.png"
+     },
+     "muzzle2x": {
+      "N": [
+       [
+        -10.0,
+        -80.2
+       ],
+       [
+        8.5,
+        -80.2
+       ]
+      ],
+      "NE": [
+       [
+        45.3,
+        -61.4
+       ],
+       [
+        53.7,
+        -52.4
+       ]
+      ],
+      "E": [
+       [
+        66.5,
+        -15.3
+       ],
+       [
+        66.3,
+        0.6
+       ]
+      ],
+      "SE": [
+       [
+        48.9,
+        31.2
+       ],
+       [
+        37.8,
+        42.2
+       ]
+      ],
+      "S": [
+       [
+        9.5,
+        41.3
+       ],
+       [
+        -9.5,
+        41.3
+       ]
+      ],
+      "SW": [
+       [
+        -37.9,
+        42.2
+       ],
+       [
+        -48.8,
+        31.3
+       ]
+      ],
+      "W": [
+       [
+        -67.4,
+        1.1
+       ],
+       [
+        -67.5,
+        -15.7
+       ]
+      ],
+      "NW": [
+       [
+        -55.3,
+        -53.1
+       ],
+       [
+        -47.6,
+        -60.8
+       ]
+      ]
+     },
+     "muzzle1x": {
+      "N": [
+       [
+        -5.0,
+        -40.1
+       ],
+       [
+        4.25,
+        -40.1
+       ]
+      ],
+      "NE": [
+       [
+        22.65,
+        -30.7
+       ],
+       [
+        26.85,
+        -26.2
+       ]
+      ],
+      "E": [
+       [
+        33.25,
+        -7.65
+       ],
+       [
+        33.15,
+        0.3
+       ]
+      ],
+      "SE": [
+       [
+        24.45,
+        15.6
+       ],
+       [
+        18.9,
+        21.1
+       ]
+      ],
+      "S": [
+       [
+        4.75,
+        20.65
+       ],
+       [
+        -4.75,
+        20.65
+       ]
+      ],
+      "SW": [
+       [
+        -18.95,
+        21.1
+       ],
+       [
+        -24.4,
+        15.65
+       ]
+      ],
+      "W": [
+       [
+        -33.7,
+        0.55
+       ],
+       [
+        -33.75,
+        -7.85
+       ]
+      ],
+      "NW": [
+       [
+        -27.65,
+        -26.55
+       ],
+       [
+        -23.8,
+        -30.4
+       ]
+      ]
+     },
+     "changedDirs": [
+      "S",
+      "SE",
+      "SW"
+     ],
+     "clipped": {
+      "N": false,
+      "NE": false,
+      "E": false,
+      "SE": false,
+      "S": false,
+      "SW": false,
+      "W": false,
+      "NW": false
+     },
+     "note": "S redrawn: twin barrels foreshortened at the camera with lit muzzles + dark bores; SE/SW: muzzle flare + bore added at the existing muzzles. Cell, anchor, pivot and base unchanged."
+    }
+   },
+   "l2": {
+    "head": {
+     "sheet": "sentry-heads/sentry-l2-head@2x.png",
+     "sheet1x": "sentry-heads/1x/sentry-l2-head.png",
+     "frames": 8,
+     "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "cell2x": [
+      192,
+      208
+     ],
+     "anchor2x": [
+      96,
+      202
+     ],
+     "cell1x": [
+      96,
+      104
+     ],
+     "anchor1x": [
+      48.0,
+      101.0
+     ],
+     "pivot2x": [
+      93.9,
+      135.0
+     ],
+     "pivot1x": [
+      47.0,
+      67.5
+     ],
+     "files": {
+      "N": "sentry-heads/heads/sentry-l2-head-N@2x.png",
+      "NE": "sentry-heads/heads/sentry-l2-head-NE@2x.png",
+      "E": "sentry-heads/heads/sentry-l2-head-E@2x.png",
+      "SE": "sentry-heads/heads/sentry-l2-head-SE@2x.png",
+      "S": "sentry-heads/heads/sentry-l2-head-S@2x.png",
+      "SW": "sentry-heads/heads/sentry-l2-head-SW@2x.png",
+      "W": "sentry-heads/heads/sentry-l2-head-W@2x.png",
+      "NW": "sentry-heads/heads/sentry-l2-head-NW@2x.png"
+     },
+     "files1x": {
+      "N": "sentry-heads/heads/1x/sentry-l2-head-N.png",
+      "NE": "sentry-heads/heads/1x/sentry-l2-head-NE.png",
+      "E": "sentry-heads/heads/1x/sentry-l2-head-E.png",
+      "SE": "sentry-heads/heads/1x/sentry-l2-head-SE.png",
+      "S": "sentry-heads/heads/1x/sentry-l2-head-S.png",
+      "SW": "sentry-heads/heads/1x/sentry-l2-head-SW.png",
+      "W": "sentry-heads/heads/1x/sentry-l2-head-W.png",
+      "NW": "sentry-heads/heads/1x/sentry-l2-head-NW.png"
+     },
+     "muzzle2x": {
+      "N": [
+       [
+        -12.7,
+        -84.4
+       ],
+       [
+        9.2,
+        -84.4
+       ]
+      ],
+      "NE": [
+       [
+        52.0,
+        -62.9
+       ],
+       [
+        57.1,
+        -56.5
+       ]
+      ],
+      "E": [
+       [
+        69.5,
+        -18.0
+       ],
+       [
+        69.5,
+        -18.0
+       ]
+      ],
+      "SE": [
+       [
+        50.3,
+        27.7
+       ],
+       [
+        37.6,
+        39.6
+       ]
+      ],
+      "S": [
+       [
+        12.1,
+        35.0
+       ],
+       [
+        -10.9,
+        35.0
+       ]
+      ],
+      "SW": [
+       [
+        -38.9,
+        39.0
+       ],
+       [
+        -52.2,
+        27.6
+       ]
+      ],
+      "W": [
+       [
+        -69.4,
+        -18.5
+       ],
+       [
+        -69.4,
+        -18.5
+       ]
+      ],
+      "NW": [
+       [
+        -59.4,
+        -57.0
+       ],
+       [
+        -53.8,
+        -62.9
+       ]
+      ]
+     },
+     "muzzle1x": {
+      "N": [
+       [
+        -6.35,
+        -42.2
+       ],
+       [
+        4.6,
+        -42.2
+       ]
+      ],
+      "NE": [
+       [
+        26.0,
+        -31.45
+       ],
+       [
+        28.55,
+        -28.25
+       ]
+      ],
+      "E": [
+       [
+        34.75,
+        -9.0
+       ],
+       [
+        34.75,
+        -9.0
+       ]
+      ],
+      "SE": [
+       [
+        25.15,
+        13.85
+       ],
+       [
+        18.8,
+        19.8
+       ]
+      ],
+      "S": [
+       [
+        6.05,
+        17.5
+       ],
+       [
+        -5.45,
+        17.5
+       ]
+      ],
+      "SW": [
+       [
+        -19.45,
+        19.5
+       ],
+       [
+        -26.1,
+        13.8
+       ]
+      ],
+      "W": [
+       [
+        -34.7,
+        -9.25
+       ],
+       [
+        -34.7,
+        -9.25
+       ]
+      ],
+      "NW": [
+       [
+        -29.7,
+        -28.5
+       ],
+       [
+        -26.9,
+        -31.45
+       ]
+      ]
+     },
+     "changedDirs": [
+      "S",
+      "SE",
+      "SW"
+     ],
+     "clipped": {
+      "N": false,
+      "NE": false,
+      "E": false,
+      "SE": false,
+      "S": false,
+      "SW": false,
+      "W": false,
+      "NW": false
+     },
+     "note": "same treatment as L1 (S redrawn, SE/SW muzzle faces added)."
+    }
+   },
+   "l3": {
+    "head": {
+     "sheet": "sentry-heads/sentry-l3-head@2x.png",
+     "sheet1x": "sentry-heads/1x/sentry-l3-head.png",
+     "frames": 8,
+     "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "cell2x": [
+      192,
+      208
+     ],
+     "anchor2x": [
+      96,
+      202
+     ],
+     "cell1x": [
+      96,
+      104
+     ],
+     "anchor1x": [
+      48.0,
+      101.0
+     ],
+     "pivot2x": [
+      94.0,
+      104.6
+     ],
+     "pivot1x": [
+      47.0,
+      52.3
+     ],
+     "files": {
+      "N": "sentry-heads/heads/sentry-l3-head-N@2x.png",
+      "NE": "sentry-heads/heads/sentry-l3-head-NE@2x.png",
+      "E": "sentry-heads/heads/sentry-l3-head-E@2x.png",
+      "SE": "sentry-heads/heads/sentry-l3-head-SE@2x.png",
+      "S": "sentry-heads/heads/sentry-l3-head-S@2x.png",
+      "SW": "sentry-heads/heads/sentry-l3-head-SW@2x.png",
+      "W": "sentry-heads/heads/sentry-l3-head-W@2x.png",
+      "NW": "sentry-heads/heads/sentry-l3-head-NW@2x.png"
+     },
+     "files1x": {
+      "N": "sentry-heads/heads/1x/sentry-l3-head-N.png",
+      "NE": "sentry-heads/heads/1x/sentry-l3-head-NE.png",
+      "E": "sentry-heads/heads/1x/sentry-l3-head-E.png",
+      "SE": "sentry-heads/heads/1x/sentry-l3-head-SE.png",
+      "S": "sentry-heads/heads/1x/sentry-l3-head-S.png",
+      "SW": "sentry-heads/heads/1x/sentry-l3-head-SW.png",
+      "W": "sentry-heads/heads/1x/sentry-l3-head-W.png",
+      "NW": "sentry-heads/heads/1x/sentry-l3-head-NW.png"
+     },
+     "muzzle2x": {
+      "N": [
+       [
+        0.5,
+        -84.0
+       ]
+      ],
+      "NE": [
+       [
+        46.5,
+        -66.0
+       ]
+      ],
+      "E": [
+       [
+        65.4,
+        -16.6
+       ]
+      ],
+      "SE": [
+       [
+        40.1,
+        26.3
+       ]
+      ],
+      "S": [
+       [
+        -0.5,
+        45.9
+       ]
+      ],
+      "SW": [
+       [
+        -45.0,
+        28.5
+       ]
+      ],
+      "W": [
+       [
+        -60.5,
+        -16.6
+       ]
+      ],
+      "NW": [
+       [
+        -47.0,
+        -65.6
+       ]
+      ]
+     },
+     "muzzle1x": {
+      "N": [
+       [
+        0.25,
+        -42.0
+       ]
+      ],
+      "NE": [
+       [
+        23.25,
+        -33.0
+       ]
+      ],
+      "E": [
+       [
+        32.7,
+        -8.3
+       ]
+      ],
+      "SE": [
+       [
+        20.05,
+        13.15
+       ]
+      ],
+      "S": [
+       [
+        -0.25,
+        22.95
+       ]
+      ],
+      "SW": [
+       [
+        -22.5,
+        14.25
+       ]
+      ],
+      "W": [
+       [
+        -30.25,
+        -8.3
+       ]
+      ],
+      "NW": [
+       [
+        -23.5,
+        -32.8
+       ]
+      ]
+     },
+     "changedDirs": [],
+     "clipped": {
+      "N": false,
+      "NE": false,
+      "E": false,
+      "SE": false,
+      "S": false,
+      "SW": false,
+      "W": false,
+      "NW": false
+     },
+     "note": "unchanged - the L3 S frame already reads as a gatling face (5-6 visible bores). Shipped as a copy so the set is complete."
+    }
+   }
+  }
+ },
+ "combatText": {
+  "space": "screen space (draw after the world, before HUD panels). @1x = CSS px; pick @2x/@3x by devicePixelRatio.",
+  "words": {
+   "word-boom": {
+    "1x": {
+     "file": "combat-text/word-boom@1x.png",
+     "size": [
+      214,
+      110
+     ],
+     "anchor": [
+      107.0,
+      55.0
+     ]
+    },
+    "2x": {
+     "file": "combat-text/word-boom@2x.png",
+     "size": [
+      428,
+      220
+     ],
+     "anchor": [
+      214.0,
+      110.0
+     ]
+    },
+    "3x": {
+     "file": "combat-text/word-boom@3x.png",
+     "size": [
+      642,
+      330
+     ],
+     "anchor": [
+      321.0,
+      165.0
+     ]
+    }
+   },
+   "word-call-in": {
+    "1x": {
+     "file": "combat-text/word-call-in@1x.png",
+     "size": [
+      156,
+      46
+     ],
+     "anchor": [
+      78.0,
+      23.0
+     ]
+    },
+    "2x": {
+     "file": "combat-text/word-call-in@2x.png",
+     "size": [
+      310,
+      94
+     ],
+     "anchor": [
+      155.0,
+      47.0
+     ]
+    },
+    "3x": {
+     "file": "combat-text/word-call-in@3x.png",
+     "size": [
+      466,
+      140
+     ],
+     "anchor": [
+      233.0,
+      70.0
+     ]
+    }
+   },
+   "word-drone-strike": {
+    "1x": {
+     "file": "combat-text/word-drone-strike@1x.png",
+     "size": [
+      272,
+      46
+     ],
+     "anchor": [
+      136.0,
+      23.0
+     ]
+    },
+    "2x": {
+     "file": "combat-text/word-drone-strike@2x.png",
+     "size": [
+      542,
+      94
+     ],
+     "anchor": [
+      271.0,
+      47.0
+     ]
+    },
+    "3x": {
+     "file": "combat-text/word-drone-strike@3x.png",
+     "size": [
+      814,
+      140
+     ],
+     "anchor": [
+      407.0,
+      70.0
+     ]
+    }
+   },
+   "word-pounce": {
+    "1x": {
+     "file": "combat-text/word-pounce@1x.png",
+     "size": [
+      162,
+      56
+     ],
+     "anchor": [
+      81.0,
+      28.0
+     ]
+    },
+    "2x": {
+     "file": "combat-text/word-pounce@2x.png",
+     "size": [
+      324,
+      110
+     ],
+     "anchor": [
+      162.0,
+      55.0
+     ]
+    },
+    "3x": {
+     "file": "combat-text/word-pounce@3x.png",
+     "size": [
+      486,
+      164
+     ],
+     "anchor": [
+      243.0,
+      82.0
+     ]
+    }
+   }
+  },
+  "wordUse": {
+   "word-boom": "drone-strike explosion impact frame and mortar impact (mortar: 0.8x scale)",
+   "word-call-in": "Call In ability cast, above the hero",
+   "word-drone-strike": "Drone Strike cast confirm, above the targeting reticle",
+   "word-pounce": "Coupler POUNCE land, above the target"
+  },
+  "digits": {
+   "digits-dmg": {
+    "1x": {
+     "file": "combat-text/digits-dmg@1x.png",
+     "glyphs": "0123456789+-",
+     "cell": [
+      34,
+      40
+     ],
+     "advance": {
+      "0": 21,
+      "1": 14,
+      "2": 18,
+      "3": 18,
+      "4": 21,
+      "5": 17,
+      "6": 19,
+      "7": 18,
+      "8": 20,
+      "9": 19,
+      "+": 20,
+      "-": 18
+     }
+    },
+    "2x": {
+     "file": "combat-text/digits-dmg@2x.png",
+     "glyphs": "0123456789+-",
+     "cell": [
+      68,
+      78
+     ],
+     "advance": {
+      "0": 42,
+      "1": 27,
+      "2": 34,
+      "3": 35,
+      "4": 40,
+      "5": 33,
+      "6": 37,
+      "7": 35,
+      "8": 38,
+      "9": 37,
+      "+": 38,
+      "-": 35
+     }
+    },
+    "3x": {
+     "file": "combat-text/digits-dmg@3x.png",
+     "glyphs": "0123456789+-",
+     "cell": [
+      102,
+      116
+     ],
+     "advance": {
+      "0": 64,
+      "1": 43,
+      "2": 53,
+      "3": 54,
+      "4": 62,
+      "5": 51,
+      "6": 58,
+      "7": 54,
+      "8": 59,
+      "9": 57,
+      "+": 59,
+      "-": 54
+     }
+    }
+   },
+   "digits-crit": {
+    "1x": {
+     "file": "combat-text/digits-crit@1x.png",
+     "glyphs": "0123456789+-",
+     "cell": [
+      46,
+      54
+     ],
+     "advance": {
+      "0": 29,
+      "1": 19,
+      "2": 24,
+      "3": 25,
+      "4": 28,
+      "5": 23,
+      "6": 26,
+      "7": 24,
+      "8": 26,
+      "9": 25,
+      "+": 27,
+      "-": 24
+     }
+    },
+    "2x": {
+     "file": "combat-text/digits-crit@2x.png",
+     "glyphs": "0123456789+-",
+     "cell": [
+      92,
+      106
+     ],
+     "advance": {
+      "0": 59,
+      "1": 39,
+      "2": 49,
+      "3": 50,
+      "4": 57,
+      "5": 47,
+      "6": 53,
+      "7": 49,
+      "8": 54,
+      "9": 52,
+      "+": 54,
+      "-": 49
+     }
+    },
+    "3x": {
+     "file": "combat-text/digits-crit@3x.png",
+     "glyphs": "0123456789+-",
+     "cell": [
+      138,
+      158
+     ],
+     "advance": {
+      "0": 88,
+      "1": 58,
+      "2": 72,
+      "3": 74,
+      "4": 85,
+      "5": 70,
+      "6": 79,
+      "7": 74,
+      "8": 80,
+      "9": 78,
+      "+": 81,
+      "-": 73
+     }
+    }
+   },
+   "digits-salvage": {
+    "1x": {
+     "file": "combat-text/digits-salvage@1x.png",
+     "glyphs": "0123456789+-",
+     "cell": [
+      40,
+      46
+     ],
+     "advance": {
+      "0": 26,
+      "1": 17,
+      "2": 21,
+      "3": 22,
+      "4": 25,
+      "5": 20,
+      "6": 23,
+      "7": 22,
+      "8": 23,
+      "9": 23,
+      "+": 24,
+      "-": 21
+     }
+    },
+    "2x": {
+     "file": "combat-text/digits-salvage@2x.png",
+     "glyphs": "0123456789+-",
+     "cell": [
+      80,
+      92
+     ],
+     "advance": {
+      "0": 51,
+      "1": 34,
+      "2": 42,
+      "3": 43,
+      "4": 48,
+      "5": 41,
+      "6": 46,
+      "7": 42,
+      "8": 47,
+      "9": 45,
+      "+": 47,
+      "-": 43
+     }
+    },
+    "3x": {
+     "file": "combat-text/digits-salvage@3x.png",
+     "glyphs": "0123456789+-",
+     "cell": [
+      120,
+      136
+     ],
+     "advance": {
+      "0": 75,
+      "1": 49,
+      "2": 62,
+      "3": 64,
+      "4": 72,
+      "5": 60,
+      "6": 67,
+      "7": 63,
+      "8": 68,
+      "9": 66,
+      "+": 69,
+      "-": 62
+     }
+    }
+   }
+  },
+  "digitUse": {
+   "digits-dmg": "normal damage, cream; draw as \"-N\" or \"N\" (choose one game-wide; recommended plain N)",
+   "digits-crit": "crits / explosion damage >= 100, orange, 1.36x size",
+   "digits-salvage": "salvage pickups \"+N\", gold; draw hud/salvage-icon to the left (icon height = 1.1x digit cap, 2 px gap @1x)"
+  },
+  "digitLayout": "glyph i is the cell at x = i*cell[0]; crop each cell to its alpha bbox, place left to right advancing advance[glyph] px (advance < glyph width so outlines overlap and merge). Centre the string on the anchor.",
+  "timing": {
+   "words": {
+    "lifetimeS": 0.75,
+    "pop": "0-0.08 s scale 0.6->1.15 (easeOutQuad), 0.08-0.16 s 1.15->1.0",
+    "rise": "28 px @1x over the whole life, easeOutCubic",
+    "fade": "alpha 1 until 0.45 s, then -> 0 by 0.75 s",
+    "rotation": "baked (BOOM +6 deg, POUNCE -4 deg); no extra spin"
+   },
+   "numbers": {
+    "lifetimeS": 0.6,
+    "pop": "0-0.06 s scale 0.7->1.1, -> 1.0 by 0.12 s",
+    "rise": "18 px @1x, easeOutCubic, with a random x drift of +/-6 px",
+    "fade": "alpha 1 until 0.35 s, then -> 0 by 0.6 s"
+   },
+   "crit": {
+    "lifetimeS": 0.7,
+    "pop": "scale 0.6->1.25->1.0 by 0.14 s",
+    "rise": "22 px"
+   }
+  },
+  "noStacking": [
+   "one word-art per cast: never spawn the same word twice within its lifetime; restart the existing one (reset t to 0.08) instead",
+   "damage numbers merge per target: hits on the same target within 0.25 s add into the live number (update the digits, re-pop to 1.1x), do not spawn a new one",
+   "if a new text would overlap a live one (bbox intersect), fade the older one out in 0.1 s rather than stacking them",
+   "cap: max 6 numbers + 2 words on screen; drop the smallest damage number first",
+   "salvage \"+N\" from several kills within 0.3 s merges the same way"
+  ]
+ },
+ "hud": {
+  "skullTimer": {
+   "skull-timer": {
+    "1x": {
+     "file": "hud/skull-timer@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "hud/skull-timer@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "hud/skull-timer@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "skull-timer-ready": {
+    "1x": {
+     "file": "hud/skull-timer-ready@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "hud/skull-timer-ready@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "hud/skull-timer-ready@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "skull-timer-ready-glow": {
+    "1x": {
+     "file": "hud/skull-timer-ready-glow@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "hud/skull-timer-ready-glow@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "hud/skull-timer-ready-glow@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "skull-timer-progress-ring": {
+    "1x": {
+     "file": "hud/skull-timer-progress-ring@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "hud/skull-timer-progress-ring@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "hud/skull-timer-progress-ring@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "salvage-icon": {
+    "1x": {
+     "file": "hud/salvage-icon@1x.png",
+     "size": [
+      36,
+      36
+     ],
+     "anchor": [
+      18.0,
+      18.0
+     ]
+    },
+    "2x": {
+     "file": "hud/salvage-icon@2x.png",
+     "size": [
+      72,
+      72
+     ],
+     "anchor": [
+      36.0,
+      36.0
+     ]
+    },
+    "3x": {
+     "file": "hud/salvage-icon@3x.png",
+     "size": [
+      108,
+      108
+     ],
+     "anchor": [
+      54.0,
+      54.0
+     ]
+    }
+   }
+  },
+  "files": "hud/skull-timer (normal), hud/skull-timer-ready (ready, hot brass + ember eyes), hud/skull-timer-ready-glow (additive/normal-blend halo layer to pulse in code), hud/skull-timer-progress-ring (orange ring; mask with a conic sweep 0..1 clockwise from 12 oclock for the countdown), hud/salvage-icon",
+  "skullSize": "badge disc 64 px inside an 88 px canvas @1x (glow margin); anchor = centre. Draw the canvas at 88 CSS px on phone landscape (badge 64) and at 154 px on desktop 1920 (badge 112, use the @2x file). Was about 60 px on desktop and 33 px on phone.",
+  "readyPulse": "when the early-call window is open: swap to skull-timer-ready, draw glow under it with scale 1.0->1.12 and alpha 0.5->1.0 on a sine at 1.2 Hz; badge itself scales 1.0->1.04 in phase. Stop pulsing on press.",
+  "countdownLabel": "seconds under the skull in digits-dmg (cream) at 0.8x, or Lilita One 18 CSS px phone / 26 px desktop with a 3 px #2A1A10 stroke; \"ON ROAD\" label 11 px phone / 14 px desktop",
+  "readability": {
+   "phoneLandscape844x390": {
+    "statNumbers": ">= 20 CSS px (was ~12)",
+    "statLabels": ">= 11 CSS px, letter-spacing 0.04em",
+    "trayPortrait": "56-64 CSS px squares",
+    "abilityLabel": ">= 11 CSS px",
+    "buttons": "min tap target 44x44 CSS px",
+    "floatingDamage": "digits-dmg at 1.0x (cap 22 px), crit 1.36x"
+   },
+   "desktop1920": {
+    "statNumbers": "34 px (was ~22)",
+    "statLabels": "14 px",
+    "trayPortrait": "80-88 px squares",
+    "floatingDamage": "digits-dmg at 1.0x-1.2x"
+   },
+   "all": [
+    "numbers in Lilita One (or the digit atlases) with a 2-3 px #2A1A10 stroke and 1-2 px drop shadow",
+    "keep HUD panel colours: panel (29,18,10), brass border (141,93,46), orange accent (215,135,68), cream text (236,226,200)",
+    "scale the whole HUD with min(screenW/1920, screenH/1080) but clamp so numbers never drop under the phone minimums above"
+   ]
+  }
+ },
+ "ui": {
+  "buildSpot": {
+   "2x": {
+    "sheet": "ui/build-spot/build-spot-loop@2x.png",
+    "cell": [
+     112,
+     112
+    ],
+    "frames": 8,
+    "fps": 10,
+    "anchor": [
+     56.0,
+     56.0
+    ]
+   },
+   "1x": {
+    "sheet": "ui/build-spot/1x/build-spot-loop@1x.png",
+    "cell": [
+     56,
+     56
+    ],
+    "frames": 8,
+    "fps": 10,
+    "anchor": [
+     28.0,
+     28.0
+    ]
+   },
+   "space": "world, ground layer (above the map, under towers/units/shadows)",
+   "anchorMeaning": "build-tile centre; tile = 46 world px (92 @2x), brackets sit on the tile corners, ring = 60 world diameter",
+   "loop": "8 frames at 10 fps (0.8 s): ring breathes, brackets tighten, faint ping ring expands",
+   "frames": "ui/build-spot/build-spot-f0..f7@2x.png (and 1x/) are the same frames as single files",
+   "hideWhen": "tile occupied or not affordable (or show at 40% alpha when not affordable)"
+  },
+  "nextWaveNow": {
+   "normal": {
+    "1x": {
+     "file": "ui/next-wave/next-wave-now-normal@1x.png",
+     "size": [
+      192,
+      70
+     ]
+    },
+    "2x": {
+     "file": "ui/next-wave/next-wave-now-normal@2x.png",
+     "size": [
+      384,
+      140
+     ]
+    },
+    "3x": {
+     "file": "ui/next-wave/next-wave-now-normal@3x.png",
+     "size": [
+      576,
+      210
+     ]
+    },
+    "layout1x": {
+     "iconCenter1x": [
+      66.0,
+      34
+     ],
+     "bonusLabelRect1x": [
+      79.0,
+      25,
+      58,
+      18
+     ],
+     "pressOffset1x": [
+      0,
+      0
+     ]
+    }
+   },
+   "pressed": {
+    "1x": {
+     "file": "ui/next-wave/next-wave-now-pressed@1x.png",
+     "size": [
+      192,
+      70
+     ]
+    },
+    "2x": {
+     "file": "ui/next-wave/next-wave-now-pressed@2x.png",
+     "size": [
+      384,
+      140
+     ]
+    },
+    "3x": {
+     "file": "ui/next-wave/next-wave-now-pressed@3x.png",
+     "size": [
+      576,
+      210
+     ]
+    },
+    "layout1x": {
+     "iconCenter1x": [
+      66.0,
+      36
+     ],
+     "bonusLabelRect1x": [
+      79.0,
+      27,
+      58,
+      18
+     ],
+     "pressOffset1x": [
+      0,
+      2
+     ]
+    }
+   },
+   "disabled": {
+    "1x": {
+     "file": "ui/next-wave/next-wave-now-disabled@1x.png",
+     "size": [
+      192,
+      70
+     ]
+    },
+    "2x": {
+     "file": "ui/next-wave/next-wave-now-disabled@2x.png",
+     "size": [
+      384,
+      140
+     ]
+    },
+    "3x": {
+     "file": "ui/next-wave/next-wave-now-disabled@3x.png",
+     "size": [
+      576,
+      210
+     ]
+    },
+    "layout1x": {
+     "iconCenter1x": [
+      66.0,
+      34
+     ],
+     "bonusLabelRect1x": [
+      79.0,
+      25,
+      58,
+      18
+     ],
+     "pressOffset1x": [
+      0,
+      0
+     ]
+    }
+   },
+   "space": "screen space HUD",
+   "design1x": [
+    192,
+    70
+   ],
+   "note": "canvas includes 4 px side / 3+7 px vertical margin for the outline and drop thickness. Builder draws the bonus \"+N\" in digits-salvage (0.75x) inside bonusLabelRect1x [x,y,w,h]; pressed: art already shifted 2 px down. disabled: wave already incoming / cooldown."
+  },
+  "portraits": {
+   "jess-ready": {
+    "1x": {
+     "file": "ui/portraits/tray-jess-ready@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-jess-ready@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-jess-ready@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "jess-cooldown": {
+    "1x": {
+     "file": "ui/portraits/tray-jess-cooldown@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-jess-cooldown@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-jess-cooldown@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "jess-selected": {
+    "1x": {
+     "file": "ui/portraits/tray-jess-selected@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-jess-selected@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-jess-selected@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "jess-sourceCrop": {
+    "src": "/workspace/dead-freight-creative/ingame/portraits/portrait-jess-keyed.png",
+    "x0": 70,
+    "y0": -12,
+    "size": 330
+   },
+   "kate-ready": {
+    "1x": {
+     "file": "ui/portraits/tray-kate-ready@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-kate-ready@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-kate-ready@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "kate-cooldown": {
+    "1x": {
+     "file": "ui/portraits/tray-kate-cooldown@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-kate-cooldown@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-kate-cooldown@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "kate-selected": {
+    "1x": {
+     "file": "ui/portraits/tray-kate-selected@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-kate-selected@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-kate-selected@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "kate-sourceCrop": {
+    "src": "/workspace/dead-freight-creative/ingame/portraits/portrait-kate-keyed.png",
+    "x0": 87,
+    "y0": 7,
+    "size": 330
+   },
+   "coupler-ready": {
+    "1x": {
+     "file": "ui/portraits/tray-coupler-ready@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-coupler-ready@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-coupler-ready@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "coupler-cooldown": {
+    "1x": {
+     "file": "ui/portraits/tray-coupler-cooldown@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-coupler-cooldown@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-coupler-cooldown@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "coupler-selected": {
+    "1x": {
+     "file": "ui/portraits/tray-coupler-selected@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-coupler-selected@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-coupler-selected@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "coupler-sourceCrop": {
+    "src": "/workspace/dead-freight-creative/ingame/portraits/portrait-coupler-keyed.png",
+    "x0": 41,
+    "y0": -6,
+    "size": 430
+   },
+   "breaker-ready": {
+    "1x": {
+     "file": "ui/portraits/tray-breaker-ready@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-breaker-ready@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-breaker-ready@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "breaker-cooldown": {
+    "1x": {
+     "file": "ui/portraits/tray-breaker-cooldown@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-breaker-cooldown@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-breaker-cooldown@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "breaker-selected": {
+    "1x": {
+     "file": "ui/portraits/tray-breaker-selected@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-breaker-selected@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-breaker-selected@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "breaker-sourceCrop": {
+    "src": "/workspace/dead-freight-creative/ingame/portraits/portrait-breaker-keyed.png",
+    "x0": 98,
+    "y0": -7,
+    "size": 330
+   },
+   "relay-ready": {
+    "1x": {
+     "file": "ui/portraits/tray-relay-ready@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-relay-ready@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-relay-ready@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "relay-cooldown": {
+    "1x": {
+     "file": "ui/portraits/tray-relay-cooldown@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-relay-cooldown@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-relay-cooldown@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "relay-selected": {
+    "1x": {
+     "file": "ui/portraits/tray-relay-selected@1x.png",
+     "size": [
+      88,
+      88
+     ],
+     "anchor": [
+      44.0,
+      44.0
+     ]
+    },
+    "2x": {
+     "file": "ui/portraits/tray-relay-selected@2x.png",
+     "size": [
+      176,
+      176
+     ],
+     "anchor": [
+      88.0,
+      88.0
+     ]
+    },
+    "3x": {
+     "file": "ui/portraits/tray-relay-selected@3x.png",
+     "size": [
+      264,
+      264
+     ],
+     "anchor": [
+      132.0,
+      132.0
+     ]
+    }
+   },
+   "relay-sourceCrop": {
+    "src": "/workspace/dead-freight-creative/ingame/portraits/portrait-relay-keyed.png",
+    "x0": 117,
+    "y0": -10,
+    "size": 330
+   }
+  },
+  "portraitSpec": {
+   "canvas1x": 88,
+   "frame1x": 80,
+   "border1x": 5,
+   "anchor": "centre",
+   "order": [
+    "jess",
+    "kate",
+    "coupler",
+    "relay",
+    "breaker"
+   ],
+   "states": {
+    "ready": "full colour, brass frame, cream top-light",
+    "cooldown": "desaturated + darkened, grey frame; Builder draws the clockwise sweep (#000 at 45%) and seconds on top",
+    "selected": "orange-gold frame + outer glow"
+   },
+   "crop": "head and shoulders, 7-10% headroom; heads never cropped; Coupler shows its full head/visor block"
+  }
+ },
+ "drawOrder": [
+  "ground: map, build-spot marker, scorch, unit shadows, drone shadow, bomb shadow",
+  "units y-sorted (zombies, heroes, towers base+head)",
+  "bomb",
+  "fx (explosion)",
+  "drone",
+  "floating combat text",
+  "HUD (skull timer badge with glow under it, panels, tray portraits, NEXT WAVE NOW)"
+ ]
+}
