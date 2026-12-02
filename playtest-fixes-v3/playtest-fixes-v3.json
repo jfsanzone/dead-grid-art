@@ -1,0 +1,857 @@
+{
+ "version": "playtest-fixes-v3 (zombies only)",
+ "status": "preview only - not published",
+ "scale": "@2x = 2 px per world px, 1x copies in zombies/1x. Pivot = foot point (px from cell top-left), y down.",
+ "sameAsAnimV1": "8 rows (down, up, left, right, downleft, downright, upleft, upright) x 8 frames, foot-point pivot bottom-centre, mirroredRows, fps rule, hitFrames, shadow pivot (cx,40) drawn under all sprites",
+ "jessHeightAbovePivot2x": 154.8,
+ "roadLuminance": {
+  "day": 129.9,
+  "dusk": 74.8,
+  "sample": "map-v12 @2x road band x1420-1880 y1090-1210",
+  "roadLumAlt": 84.1
+ },
+ "luminanceMethod": "Rec.601 luma (0-255) of the sprite pixels. fill = body pixels with the outline excluded (alpha>128 eroded 3 px); allPixels includes the outline. Road = map-v12 @2x road band. Dusk = the same multiply (0.55,0.58,0.75) applied to both sprite and road.",
+ "relight": "OKLab, two materials. Skin (region-grown grey-green/olive mask): lightness 1-(1-L)^ps capped at skinMax, hue set to grey-green (128 deg OKLab), chroma skinC scaled by the source shading. Cloth: small lift 1-(1-L)^pc, hue kept, chroma x cs (stays saturated). Local-contrast term restores the deep cel steps (detail 0.85). Cool grey rim (206,228,236) upper-right. #2A1A10 outline untouched + 1 px @2x outer stroke (about 1.5 px at 1x). No cyan, no gore.",
+ "contactShadow": "shadow sheets now include a faint darker contact ellipse at the shadow pivot (rx = 0.95 x foot, ry = 0.36 rx, +30% alpha at the core, same shadow colour (30,28,8)) on top of the cast shadow; draw shadows exactly as before",
+ "types": {
+  "drifter": {
+   "scaleVsAnimV1": 1.3,
+   "heightAbovePivot2x": 147.1,
+   "heightVsJess": 0.95,
+   "heightVsJessV1": 0.91,
+   "heightVsJessAnimV1": 0.73,
+   "hitRadiusWorldPx": 17.6,
+   "hitRadiusNote": "= 1.3x the anim-v1 radius if you already have one; absolute value is 0.45 x mid-body width",
+   "hpBarOffsetWorldPx": [
+    0,
+    -88.5
+   ],
+   "hpBarNote": "from the foot point; tallest walk frame top + 5 world px (= 1.3x anim-v1 offset)",
+   "luminance": {
+    "skinDay": 150.0,
+    "skinShareOfBody": 0.19,
+    "fillDay": 109.4,
+    "allPixelsDay": 98.4,
+    "fillDusk": 64.7,
+    "allPixelsDusk": 58.1,
+    "animV1FillDay": 61.2,
+    "v1FillDay": 83.7
+   },
+   "relight": {
+    "pc": 1.65,
+    "cs": 1.35,
+    "ps": 2.4,
+    "skinMax": 0.77,
+    "skinC": 0.058
+   }
+  },
+  "sprinter": {
+   "scaleVsAnimV1": 1.45,
+   "heightAbovePivot2x": 138.6,
+   "heightVsJess": 0.9,
+   "heightVsJessV1": 0.77,
+   "heightVsJessAnimV1": 0.61,
+   "hitRadiusWorldPx": 19.7,
+   "hitRadiusNote": "= 1.45x the anim-v1 radius if you already have one; absolute value is 0.45 x mid-body width",
+   "hpBarOffsetWorldPx": [
+    0,
+    -84.0
+   ],
+   "hpBarNote": "from the foot point; tallest walk frame top + 5 world px (= 1.45x anim-v1 offset)",
+   "luminance": {
+    "skinDay": 165.6,
+    "skinShareOfBody": 0.57,
+    "fillDay": 139.2,
+    "allPixelsDay": 121.6,
+    "fillDusk": 81.3,
+    "allPixelsDusk": 71.0,
+    "animV1FillDay": 89.1,
+    "v1FillDay": 116.2
+   },
+   "relight": {
+    "pc": 1.55,
+    "cs": 1.2,
+    "ps": 2.4,
+    "skinMax": 0.77,
+    "skinC": 0.058
+   }
+  },
+  "howler": {
+   "scaleVsAnimV1": 1.3,
+   "heightAbovePivot2x": 152.8,
+   "heightVsJess": 0.99,
+   "heightVsJessV1": 0.94,
+   "heightVsJessAnimV1": 0.76,
+   "hitRadiusWorldPx": 13.8,
+   "hitRadiusNote": "= 1.3x the anim-v1 radius if you already have one; absolute value is 0.45 x mid-body width",
+   "hpBarOffsetWorldPx": [
+    0,
+    -91.5
+   ],
+   "hpBarNote": "from the foot point; tallest walk frame top + 5 world px (= 1.3x anim-v1 offset)",
+   "luminance": {
+    "skinDay": 154.7,
+    "skinShareOfBody": 0.5,
+    "fillDay": 132.7,
+    "allPixelsDay": 118.4,
+    "fillDusk": 78.1,
+    "allPixelsDusk": 69.6,
+    "animV1FillDay": 86.7,
+    "v1FillDay": 113.2
+   },
+   "relight": {
+    "pc": 1.55,
+    "cs": 1.2,
+    "ps": 2.4,
+    "skinMax": 0.77,
+    "skinC": 0.058
+   }
+  },
+  "bulwark": {
+   "scaleVsAnimV1": 1.35,
+   "heightAbovePivot2x": 162.6,
+   "heightVsJess": 1.05,
+   "heightVsJessV1": 0.97,
+   "heightVsJessAnimV1": 0.77,
+   "hitRadiusWorldPx": 23.9,
+   "hitRadiusNote": "= 1.35x the anim-v1 radius if you already have one; absolute value is 0.45 x mid-body width",
+   "hpBarOffsetWorldPx": [
+    0,
+    -96.5
+   ],
+   "hpBarNote": "from the foot point; tallest walk frame top + 5 world px (= 1.35x anim-v1 offset)",
+   "luminance": {
+    "skinDay": 127.9,
+    "skinShareOfBody": 0.16,
+    "fillDay": 104.3,
+    "allPixelsDay": 96.5,
+    "fillDusk": 60.6,
+    "allPixelsDusk": 56.0,
+    "animV1FillDay": 55.1,
+    "v1FillDay": 74.6
+   },
+   "relight": {
+    "pc": 1.8,
+    "cs": 1.3,
+    "ps": 2.4,
+    "skinMax": 0.77,
+    "skinC": 0.058
+   }
+  }
+ },
+ "sheets": {
+  "drifter-walk": {
+   "file": "zombies/drifter-walk@2x.png",
+   "file1x": "zombies/1x/drifter-walk.png",
+   "cell": [
+    120,
+    188
+   ],
+   "cell1x": [
+    60,
+    94
+   ],
+   "pivot": [
+    60,
+    173
+   ],
+   "pivot1x": [
+    30.0,
+    86.5
+   ],
+   "frames": 8,
+   "rows": [
+    "down",
+    "up",
+    "left",
+    "right",
+    "downleft",
+    "downright",
+    "upleft",
+    "upright"
+   ],
+   "layout": "row = direction (rows order), column = frame",
+   "mirroredRows": {
+    "right": "left",
+    "downright": "downleft",
+    "upright": "upleft"
+   },
+   "loop": true,
+   "shadow": {
+    "file": "zombies/shadows/drifter-walk-shadow@2x.png",
+    "file1x": "zombies/shadows/1x/drifter-walk-shadow.png",
+    "cell": [
+     190,
+     80
+    ],
+    "cell1x": [
+     95,
+     40
+    ],
+    "pivot": [
+     60,
+     40
+    ],
+    "pivot1x": [
+     30.0,
+     20.0
+    ],
+    "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+   },
+   "fps": 7.68,
+   "worldPxPerCycle": 23.3,
+   "moveSpeedWorldPxPerS": 22.38,
+   "fpsForSpeed": "fps = speed_world_px_per_s * 8 / 23.3",
+   "speedNote": "gameplay speed unchanged; stride is 1.3x anim-v1 so the cycle plays slower (no foot sliding)",
+   "replaces": [
+    "anim-v1/drifter-walk@2x.png",
+    "playtest-fixes-v1/zombies/drifter-walk@2x.png",
+    "playtest-fixes-v2/zombies/drifter-walk@2x.png (not shipped)"
+   ],
+   "before": {
+    "animV1": {
+     "cell": [
+      88,
+      144
+     ],
+     "pivot": [
+      44,
+      133
+     ]
+    }
+   }
+  },
+  "drifter-attack": {
+   "file": "zombies/drifter-attack@2x.png",
+   "file1x": "zombies/1x/drifter-attack.png",
+   "cell": [
+    200,
+    196
+   ],
+   "cell1x": [
+    100,
+    98
+   ],
+   "pivot": [
+    100,
+    187
+   ],
+   "pivot1x": [
+    50.0,
+    93.5
+   ],
+   "frames": 8,
+   "rows": [
+    "down",
+    "up",
+    "left",
+    "right",
+    "downleft",
+    "downright",
+    "upleft",
+    "upright"
+   ],
+   "layout": "row = direction (rows order), column = frame",
+   "mirroredRows": {
+    "right": "left",
+    "downright": "downleft",
+    "upright": "upleft"
+   },
+   "loop": true,
+   "shadow": {
+    "file": "zombies/shadows/drifter-attack-shadow@2x.png",
+    "file1x": "zombies/shadows/1x/drifter-attack-shadow.png",
+    "cell": [
+     272,
+     82
+    ],
+    "cell1x": [
+     136,
+     41
+    ],
+    "pivot": [
+     100,
+     40
+    ],
+    "pivot1x": [
+     50.0,
+     20.0
+    ],
+    "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+   },
+   "fps": 10,
+   "hitFrames": [
+    2,
+    6
+   ],
+   "hitNote": "two claw swipes per loop (left arm then right arm); fire barricade damage + fx-barricade-hit when the frame index becomes a hit frame",
+   "reachWorldPx": {
+    "down": 0.0,
+    "up": 82.8,
+    "left": 46.6,
+    "right": 46.6,
+    "downleft": 7.4,
+    "downright": 7.4,
+    "upleft": 71.0,
+    "upright": 71.0
+   },
+   "standoffWorldPx": {
+    "left": 76.6,
+    "right": 76.6
+   },
+   "standoffNote": "side rows: reach + barricade half-footprint (38, l1) - 8 overlap. Up/down/diagonal: stop the zombie when its foot point is 48-58 world px from the barricade pivot.",
+   "replaces": [
+    "anim-v1/drifter-attack@2x.png",
+    "playtest-fixes-v1/zombies/drifter-attack@2x.png",
+    "playtest-fixes-v2/zombies/drifter-attack@2x.png (not shipped)"
+   ],
+   "before": {
+    "animV1": {
+     "cell": [
+      152,
+      148
+     ],
+     "pivot": [
+      76,
+      144
+     ]
+    }
+   }
+  },
+  "sprinter-walk": {
+   "file": "zombies/sprinter-walk@2x.png",
+   "file1x": "zombies/1x/sprinter-walk.png",
+   "cell": [
+    144,
+    188
+   ],
+   "cell1x": [
+    72,
+    94
+   ],
+   "pivot": [
+    72,
+    165
+   ],
+   "pivot1x": [
+    36.0,
+    82.5
+   ],
+   "frames": 8,
+   "rows": [
+    "down",
+    "up",
+    "left",
+    "right",
+    "downleft",
+    "downright",
+    "upleft",
+    "upright"
+   ],
+   "layout": "row = direction (rows order), column = frame",
+   "mirroredRows": {
+    "right": "left",
+    "downright": "downleft",
+    "upright": "upleft"
+   },
+   "loop": true,
+   "shadow": {
+    "file": "zombies/shadows/sprinter-walk-shadow@2x.png",
+    "file1x": "zombies/shadows/1x/sprinter-walk-shadow.png",
+    "cell": [
+     214,
+     80
+    ],
+    "cell1x": [
+     107,
+     40
+    ],
+    "pivot": [
+     72,
+     40
+    ],
+    "pivot1x": [
+     36.0,
+     20.0
+    ],
+    "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+   },
+   "fps": 9.66,
+   "worldPxPerCycle": 52.8,
+   "moveSpeedWorldPxPerS": 63.77,
+   "fpsForSpeed": "fps = speed_world_px_per_s * 8 / 52.8",
+   "speedNote": "gameplay speed unchanged; stride is 1.45x anim-v1 so the cycle plays slower (no foot sliding)",
+   "replaces": [
+    "anim-v1/sprinter-walk@2x.png",
+    "playtest-fixes-v1/zombies/sprinter-walk@2x.png",
+    "playtest-fixes-v2/zombies/sprinter-walk@2x.png (not shipped)"
+   ],
+   "before": {
+    "animV1": {
+     "cell": [
+      96,
+      128
+     ],
+     "pivot": [
+      48,
+      114
+     ]
+    }
+   }
+  },
+  "sprinter-attack": {
+   "file": "zombies/sprinter-attack@2x.png",
+   "file1x": "zombies/1x/sprinter-attack.png",
+   "cell": [
+    224,
+    224
+   ],
+   "cell1x": [
+    112,
+    112
+   ],
+   "pivot": [
+    112,
+    215
+   ],
+   "pivot1x": [
+    56.0,
+    107.5
+   ],
+   "frames": 8,
+   "rows": [
+    "down",
+    "up",
+    "left",
+    "right",
+    "downleft",
+    "downright",
+    "upleft",
+    "upright"
+   ],
+   "layout": "row = direction (rows order), column = frame",
+   "mirroredRows": {
+    "right": "left",
+    "downright": "downleft",
+    "upright": "upleft"
+   },
+   "loop": true,
+   "shadow": {
+    "file": "zombies/shadows/sprinter-attack-shadow@2x.png",
+    "file1x": "zombies/shadows/1x/sprinter-attack-shadow.png",
+    "cell": [
+     306,
+     86
+    ],
+    "cell1x": [
+     153,
+     43
+    ],
+    "pivot": [
+     112,
+     40
+    ],
+    "pivot1x": [
+     56.0,
+     20.0
+    ],
+    "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+   },
+   "fps": 10,
+   "hitFrames": [
+    2,
+    6
+   ],
+   "hitNote": "two claw swipes per loop (left arm then right arm); fire barricade damage + fx-barricade-hit when the frame index becomes a hit frame",
+   "reachWorldPx": {
+    "down": 0.0,
+    "up": 94.1,
+    "left": 51.2,
+    "right": 51.2,
+    "downleft": 10.6,
+    "downright": 10.6,
+    "upleft": 92.0,
+    "upright": 92.0
+   },
+   "standoffWorldPx": {
+    "left": 81.2,
+    "right": 81.2
+   },
+   "standoffNote": "side rows: reach + barricade half-footprint (38, l1) - 8 overlap. Up/down/diagonal: stop the zombie when its foot point is 54-65 world px from the barricade pivot.",
+   "replaces": [
+    "anim-v1/sprinter-attack@2x.png",
+    "playtest-fixes-v1/zombies/sprinter-attack@2x.png",
+    "playtest-fixes-v2/zombies/sprinter-attack@2x.png (not shipped)"
+   ],
+   "before": {
+    "animV1": {
+     "cell": [
+      152,
+      152
+     ],
+     "pivot": [
+      76,
+      148
+     ]
+    }
+   }
+  },
+  "howler-walk": {
+   "file": "zombies/howler-walk@2x.png",
+   "file1x": "zombies/1x/howler-walk.png",
+   "cell": [
+    120,
+    196
+   ],
+   "cell1x": [
+    60,
+    98
+   ],
+   "pivot": [
+    60,
+    181
+   ],
+   "pivot1x": [
+    30.0,
+    90.5
+   ],
+   "frames": 8,
+   "rows": [
+    "down",
+    "up",
+    "left",
+    "right",
+    "downleft",
+    "downright",
+    "upleft",
+    "upright"
+   ],
+   "layout": "row = direction (rows order), column = frame",
+   "mirroredRows": {
+    "right": "left",
+    "downright": "downleft",
+    "upright": "upleft"
+   },
+   "loop": true,
+   "shadow": {
+    "file": "zombies/shadows/howler-walk-shadow@2x.png",
+    "file1x": "zombies/shadows/1x/howler-walk-shadow.png",
+    "cell": [
+     192,
+     82
+    ],
+    "cell1x": [
+     96,
+     41
+    ],
+    "pivot": [
+     60,
+     40
+    ],
+    "pivot1x": [
+     30.0,
+     20.0
+    ],
+    "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+   },
+   "fps": 7.68,
+   "worldPxPerCycle": 22.4,
+   "moveSpeedWorldPxPerS": 21.5,
+   "fpsForSpeed": "fps = speed_world_px_per_s * 8 / 22.4",
+   "speedNote": "gameplay speed unchanged; stride is 1.3x anim-v1 so the cycle plays slower (no foot sliding)",
+   "replaces": [
+    "anim-v1/howler-walk@2x.png",
+    "playtest-fixes-v1/zombies/howler-walk@2x.png",
+    "playtest-fixes-v2/zombies/howler-walk@2x.png (not shipped)"
+   ],
+   "before": {
+    "animV1": {
+     "cell": [
+      88,
+      148
+     ],
+     "pivot": [
+      44,
+      139
+     ]
+    }
+   }
+  },
+  "howler-attack": {
+   "file": "zombies/howler-attack@2x.png",
+   "file1x": "zombies/1x/howler-attack.png",
+   "cell": [
+    192,
+    200
+   ],
+   "cell1x": [
+    96,
+    100
+   ],
+   "pivot": [
+    96,
+    192
+   ],
+   "pivot1x": [
+    48.0,
+    96.0
+   ],
+   "frames": 8,
+   "rows": [
+    "down",
+    "up",
+    "left",
+    "right",
+    "downleft",
+    "downright",
+    "upleft",
+    "upright"
+   ],
+   "layout": "row = direction (rows order), column = frame",
+   "mirroredRows": {
+    "right": "left",
+    "downright": "downleft",
+    "upright": "upleft"
+   },
+   "loop": true,
+   "shadow": {
+    "file": "zombies/shadows/howler-attack-shadow@2x.png",
+    "file1x": "zombies/shadows/1x/howler-attack-shadow.png",
+    "cell": [
+     266,
+     82
+    ],
+    "cell1x": [
+     133,
+     41
+    ],
+    "pivot": [
+     96,
+     40
+    ],
+    "pivot1x": [
+     48.0,
+     20.0
+    ],
+    "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+   },
+   "fps": 10,
+   "hitFrames": [
+    2,
+    6
+   ],
+   "hitNote": "two claw swipes per loop (left arm then right arm); fire barricade damage + fx-barricade-hit when the frame index becomes a hit frame",
+   "reachWorldPx": {
+    "down": 0.0,
+    "up": 85.1,
+    "left": 44.0,
+    "right": 44.0,
+    "downleft": 8.9,
+    "downright": 8.9,
+    "upleft": 70.2,
+    "upright": 70.2
+   },
+   "standoffWorldPx": {
+    "left": 74.0,
+    "right": 74.0
+   },
+   "standoffNote": "side rows: reach + barricade half-footprint (38, l1) - 8 overlap. Up/down/diagonal: stop the zombie when its foot point is 48-58 world px from the barricade pivot.",
+   "replaces": [
+    "anim-v1/howler-attack@2x.png",
+    "playtest-fixes-v1/zombies/howler-attack@2x.png",
+    "playtest-fixes-v2/zombies/howler-attack@2x.png (not shipped)"
+   ],
+   "before": {
+    "animV1": {
+     "cell": [
+      144,
+      152
+     ],
+     "pivot": [
+      72,
+      148
+     ]
+    }
+   }
+  },
+  "bulwark-walk": {
+   "file": "zombies/bulwark-walk@2x.png",
+   "file1x": "zombies/1x/bulwark-walk.png",
+   "cell": [
+    200,
+    208
+   ],
+   "cell1x": [
+    100,
+    104
+   ],
+   "pivot": [
+    100,
+    193
+   ],
+   "pivot1x": [
+    50.0,
+    96.5
+   ],
+   "frames": 8,
+   "rows": [
+    "down",
+    "up",
+    "left",
+    "right",
+    "downleft",
+    "downright",
+    "upleft",
+    "upright"
+   ],
+   "layout": "row = direction (rows order), column = frame",
+   "mirroredRows": {
+    "right": "left",
+    "downright": "downleft",
+    "upright": "upleft"
+   },
+   "loop": true,
+   "shadow": {
+    "file": "zombies/shadows/bulwark-walk-shadow@2x.png",
+    "file1x": "zombies/shadows/1x/bulwark-walk-shadow.png",
+    "cell": [
+     276,
+     84
+    ],
+    "cell1x": [
+     138,
+     42
+    ],
+    "pivot": [
+     100,
+     40
+    ],
+    "pivot1x": [
+     50.0,
+     20.0
+    ],
+    "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+   },
+   "fps": 6.68,
+   "worldPxPerCycle": 28.7,
+   "moveSpeedWorldPxPerS": 23.96,
+   "fpsForSpeed": "fps = speed_world_px_per_s * 8 / 28.7",
+   "speedNote": "gameplay speed unchanged; stride is 1.35x anim-v1 so the cycle plays slower (no foot sliding)",
+   "replaces": [
+    "anim-v1/bulwark-walk@2x.png",
+    "playtest-fixes-v1/zombies/bulwark-walk@2x.png",
+    "playtest-fixes-v2/zombies/bulwark-walk@2x.png (not shipped)"
+   ],
+   "before": {
+    "animV1": {
+     "cell": [
+      144,
+      152
+     ],
+     "pivot": [
+      72,
+      143
+     ]
+    }
+   }
+  },
+  "bulwark-attack": {
+   "file": "zombies/bulwark-attack@2x.png",
+   "file1x": "zombies/1x/bulwark-attack.png",
+   "cell": [
+    288,
+    244
+   ],
+   "cell1x": [
+    144,
+    122
+   ],
+   "pivot": [
+    144,
+    238
+   ],
+   "pivot1x": [
+    72.0,
+    119.0
+   ],
+   "frames": 8,
+   "rows": [
+    "down",
+    "up",
+    "left",
+    "right",
+    "downleft",
+    "downright",
+    "upleft",
+    "upright"
+   ],
+   "layout": "row = direction (rows order), column = frame",
+   "mirroredRows": {
+    "right": "left",
+    "downright": "downleft",
+    "upright": "upleft"
+   },
+   "loop": true,
+   "shadow": {
+    "file": "zombies/shadows/bulwark-attack-shadow@2x.png",
+    "file1x": "zombies/shadows/1x/bulwark-attack-shadow.png",
+    "cell": [
+     376,
+     88
+    ],
+    "cell1x": [
+     188,
+     44
+    ],
+    "pivot": [
+     144,
+     40
+    ],
+    "pivot1x": [
+     72.0,
+     20.0
+    ],
+    "note": "same row/col layout; put shadow pivot on the sprite foot point; draw under all sprites"
+   },
+   "fps": 10,
+   "hitFrames": [
+    2,
+    6
+   ],
+   "hitNote": "two claw swipes per loop (left arm then right arm); fire barricade damage + fx-barricade-hit when the frame index becomes a hit frame",
+   "reachWorldPx": {
+    "down": 0.0,
+    "up": 98.9,
+    "left": 54.7,
+    "right": 54.7,
+    "downleft": 12.8,
+    "downright": 12.8,
+    "upleft": 82.6,
+    "upright": 82.6
+   },
+   "standoffWorldPx": {
+    "left": 84.7,
+    "right": 84.7
+   },
+   "standoffNote": "side rows: reach + barricade half-footprint (38, l1) - 8 overlap. Up/down/diagonal: stop the zombie when its foot point is 50-61 world px from the barricade pivot.",
+   "replaces": [
+    "anim-v1/bulwark-attack@2x.png",
+    "playtest-fixes-v1/zombies/bulwark-attack@2x.png",
+    "playtest-fixes-v2/zombies/bulwark-attack@2x.png (not shipped)"
+   ],
+   "before": {
+    "animV1": {
+     "cell": [
+      208,
+      180
+     ],
+     "pivot": [
+      104,
+      176
+     ]
+    }
+   }
+  }
+ },
+ "drawOrder": "unchanged: ground, all unit shadows, y-sorted units (zombies/heroes/towers), fx, HUD"
+}
